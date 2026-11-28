@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neymar Jr. — Career &amp; Documentary Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#060E1A',
+            navy: '#0A192F',
+            royal: '#1E3A8A',
+            pitch: '#0F2547',
+            gold: '#FACC15',
+            goldDim: '#CA8A04',
+            slateInk: '#CBD5E1'
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom editorial enhancements & scrollbar styling */
+    body {
+      background-color: #060E1A;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    /* Subtle pitch grid background for hero & archive accents */
+    .bg-pitch-grid {
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.14), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(30, 58, 138, 0.45), transparent 50%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060E1A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A8A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FACC15;
+    }
+
+    /* Modal / Drawer animation */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal-in {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-abyss text-slate-100 antialiased selection:bg-gold selection:text-navy">
+
+  <!-- Toast / Status Notification Banner (replaces alert/confirm) -->
+  <div id="toastBanner" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-gold/50 bg-navy/95 px-4 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <span class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-gold"></span>
+      <span id="toastMessage">Action completed.</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR + FILTER / SEARCH + ERA PILLS           -->
+  <!-- ===================================================================== -->
+  <header id="topNav" class="sticky top-0 z-40 border-b border-slate-800/90 bg-navy/90 backdrop-blur-lg transition-colors">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Primary Nav Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <!-- Brand / Archive Mark -->
+        <a href="#overview" class="group flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-royal/60 font-editorial text-lg font-bold text-gold shadow-inner transition-transform group-hover:scale-105">
+            N10
+          </div>
+          <div>
+            <div class="font-editorial text-base font-bold tracking-tight text-white sm:text-lg">
+              Neymar Jr. <span class="text-gold">Archive</span>
+            </div>
+            <p class="hidden text-xs text-slate-400 sm:block">Career, Filmography &amp; Chronology</p>
+          </div>
+        </a>
+
+        <!-- Section Jump Links -->
+        <nav aria-label="Primary archive sections" class="flex flex-wrap items-center gap-1 sm:gap-2">
+          <a href="#overview" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-royal/40 hover:text-gold sm:text-sm">
+            Overview
+          </a>
+          <a href="#archive-table" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-royal/40 hover:text-gold sm:text-sm">
+            Club &amp; Int'l Archive
+          </a>
+          <a href="#filmography" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-royal/40 hover:text-gold sm:text-sm">
+            Documentary Filmography
+          </a>
+          <a href="#timeline" class="rounded-lg px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-royal/40 hover:text-gold sm:text-sm">
+            Timeline
+          </a>
+        </nav>
+
+        <!-- Copy / Export Summary Action -->
+        <button id="copySummaryBtn" type="button"
+                class="inline-flex items-center gap-2 rounded-xl border border-gold/60 bg-gold px-3.5 py-2 text-xs font-semibold text-navy shadow-md transition hover:bg-yellow-300 active:scale-[0.99] sm:text-sm">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy Summary</span>
+        </button>
+      </div>
+
+      <!-- Secondary Filter Bar: Search + Club/Era Filter Pills -->
+      <div class="flex flex-col gap-3 border-t border-slate-800/70 py-3 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Search Input -->
+        <div class="relative w-full lg:max-w-md">
+          <label for="archiveSearchInput" class="sr-only">Search clubs, trophies, documentaries, or milestones</label>
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input id="archiveSearchInput" type="search"
+                 placeholder="Filter by club, year, trophy, or documentary..."
+                 class="w-full rounded-xl border border-slate-700/90 bg-abyss/90 py-2 pl-10 pr-10 text-sm text-white placeholder-slate-400 transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30" />
+          <button id="clearSearchBtn" type="button" title="Reset filters" aria-label="Reset search and filters"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md px-1.5 py-0.5 text-xs text-slate-400 hover:bg-slate-800 hover:text-gold">
+            Clear
+          </button>
+        </div>
+
+        <!-- Era / Club Filter Pills -->
+        <div id="eraFilterGroup" role="group" aria-label="Filter archive by club or era" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Populated dynamically via JS for guaranteed state synchronization -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO BANNER & KEY STATS CARDS                                      -->
+  <!-- ===================================================================== -->
+  <section id="overview" class="bg-pitch-grid relative border-b border-slate-800/80 py-12 sm:py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <!-- Left Editorial Lead (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-gold/35 bg-navy/85 px-3.5 py-1.5 text-xs font-medium text-gold shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-gold"></span>
+            <span>Born February 5, 1992 · Mogi das Cruzes, Brazil</span>
+          </div>
+
+          <h1 class="font-editorial text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+            Neymar da Silva <span class="text-gold">Santos Júnior</span>
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Editorial career and documentary archive tracing Neymar Jr.’s path from futsal prodigy and Santos breakthrough in Mogi das Cruzes and São Paulo to European silverware with Barcelona and Paris Saint-Germain, a spell at Al-Hilal, his return to Santos, and his record-setting international tenure with Brazil.
+          </p>
+
+          <!-- Quick Action Buttons -->
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#archive-table"
+               class="inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-navy shadow-lg shadow-gold/15 transition hover:bg-yellow-300">
+              <span>Explore Club &amp; Int'l Records</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button id="openBioDossierBtn" type="button"
+                    class="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-navy/90 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold hover:text-gold">
+              <span>Read Full Bio Notes</span>
+            </button>
+            <span id="activeFilterBadge" class="hidden rounded-xl border border-gold/40 bg-royal/50 px-3 py-2 text-xs font-medium text-gold"></span>
+          </div>
+        </div>
+
+        <!-- Right Editorial Profile Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <article class="cursor-pointer rounded-2xl border border-slate-700/80 bg-navy/90 p-6 shadow-2xl backdrop-blur-md transition hover:border-gold/60"
+                   data-detail-type="bio" data-detail-id="profile-overview">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-gold">Archive Dossier</p>
+                <h2 class="mt-1 font-editorial text-xl font-bold text-white sm:text-2xl">Forward &amp; Playmaker</h2>
+              </div>
+              <span class="rounded-xl border border-gold/30 bg-royal/70 px-3 py-1.5 font-editorial text-sm font-bold text-gold">
+                #10 · #11
+              </span>
+            </div>
+
+            <!-- Visual Stage with Inline SVG Emblem (No external broken images) -->
+            <div class="my-5 flex items-center justify-between rounded-xl border border-slate-800/90 bg-gradient-to-r from-royal/55 via-navy to-pitch/70 p-4">
+              <div class="space-y-1">
+                <p class="text-xs uppercase tracking-wider text-slate-400">Birthplace</p>
+                <p class="text-sm font-semibold text-white">Mogi das Cruzes, SP, Brazil</p>
+                <p class="pt-1 text-xs uppercase tracking-wider text-slate-400">Primary Clubs &amp; Nation</p>
+                <p class="text-xs font-medium text-gold">Santos · Barcelona · PSG · Al-Hilal · Brazil</p>
+              </div>
+              <svg class="h-16 w-16 shrink-0 text-gold/90" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" />
+                <polygon points="32,12 37,25 51,25 40,33 44,47 32,39 20,47 24,33 13,25 27,25" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-3 text-sm">
+              <div class="rounded-xl border border-slate-800/80 bg-abyss/70 p-3">
+                <dt class="text-xs text-slate-400">Born</dt>
+                <dd class="mt-0.5 font-semibold text-white">Feb 5, 1992</dd>
+              </div>
+              <div class="rounded-xl border border-slate-800/80 bg-abyss/70 p-3">
+                <dt class="text-xs text-slate-400">Brazil Senior Record</dt>
+                <dd class="mt-0.5 font-semibold text-gold">80 Goals / 130 Caps</dd>
+              </div>
+            </dl>
+
+            <p class="mt-4 flex items-center justify-between text-xs text-gold">
+              <span>Click card for biography &amp; off-pitch highlights</span>
+              <span aria-hidden="true">↗</span>
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 4 Key Milestone Stat Cards -->
+      <div id="keyStatsGrid" class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <!-- Stat Card 1: Brazil All-Time Top Scorer -->
+        <button type="button" data-detail-type="milestone" data-detail-id="brazil-scorer"
+                class="group rounded-2xl border border-slate-800 bg-navy/85 p-5 text-left shadow-lg transition hover:-translate-y-0.5 hover:border-gold focus:outline-none focus:ring-2 focus:ring-gold">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-royal/70 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold">Brazil All-Time Leader</span>
+            <span class="text-xs text-slate-400 group-hover:text-gold">Details →</span>
+          </div>
+          <p class="mt-4 font-editorial text-3xl font-bold text-white">80 <span class="text-base font-normal text-slate-300">goals</span></p>
+          <p class="mt-1 text-sm font-medium text-gold">130 senior caps · #1 in Brazil history</p>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Surpassed Pelé’s long-standing official Brazil senior goal mark on his way to 80 international goals.</p>
+        </button>
+
+        <!-- Stat Card 2: 2011 Copa Libertadores -->
+        <button type="button" data-detail-type="milestone" data-detail-id="libertadores-2011"
+                class="group rounded-2xl border border-slate-800 bg-navy/85 p-5 text-left shadow-lg transition hover:-translate-y-0.5 hover:border-gold focus:outline-none focus:ring-2 focus:ring-gold">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-royal/70 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold">South America</span>
+            <span class="text-xs text-slate-400 group-hover:text-gold">Details →</span>
+          </div>
+          <p class="mt-4 font-editorial text-3xl font-bold text-white">2011</p>
+          <p class="mt-1 text-sm font-medium text-gold">Copa Libertadores Champion (Santos)</p>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Anchored Santos’s triumph—the club’s first Libertadores title since Pelé’s era—and won the 2011 FIFA Puskás Award.</p>
+        </button>
+
+        <!-- Stat Card 3: 2014-15 Champions League Treble -->
+        <button type="button" data-detail-type="milestone" data-detail-id="treble-2015"
+                class="group rounded-2xl border border-slate-800 bg-navy/85 p-5 text-left shadow-lg transition hover:-translate-y-0.5 hover:border-gold focus:outline-none focus:ring-2 focus:ring-gold">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-royal/70 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold">European Peak</span>
+            <span class="text-xs text-slate-400 group-hover:text-gold">Details →</span>
+          </div>
+          <p class="mt-4 font-editorial text-3xl font-bold text-white">2014–15</p>
+          <p class="mt-1 text-sm font-medium text-gold">UEFA Champions League Treble</p>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Won La Liga, Copa del Rey, and the Champions League final with FC Barcelona alongside Messi and Suárez.</p>
+        </button>
+
+        <!-- Stat Card 4: 2016 Olympic Gold -->
+        <button type="button" data-detail-type="milestone" data-detail-id="olympic-gold-2016"
+                class="group rounded-2xl border border-slate-800 bg-navy/85 p-5 text-left shadow-lg transition hover:-translate-y-0.5 hover:border-gold focus:outline-none focus:ring-2 focus:ring-gold">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-royal/70 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold">Rio Summer Games</span>
+            <span class="text-xs text-slate-400 group-hover:text-gold">Details →</span>
+          </div>
+          <p class="mt-4 font-editorial text-3xl font-bold text-white">2016</p>
+          <p class="mt-1 text-sm font-medium text-gold">Olympic Gold Medal with Brazil</p>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Captained Brazil to its first-ever Olympic men’s football gold medal on home soil at the Maracanã.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTERACTIVE SENIOR CLUB & INTERNATIONAL ARCHIVE TABLE             -->
+  <!-- ===================================================================== -->
+  <section id="archive-table" class="border-b border-slate-800/80 py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold">Statistical &amp; Honour Ledger</p>
+          <h2 class="mt-1 font-editorial text-2xl font-bold text-white sm:text-4xl">
+            Senior Club &amp; International Archive
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+            Click any column header to sort or click any club/international row to open detailed stint notes, key honours, and context.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start md:self-auto">
+          <span id="tableCountBadge" class="rounded-xl border border-slate-700 bg-navy px-3.5 py-2 text-xs font-medium text-slate-200">
+            Showing 6 entries
+          </span>
+          <button id="resetSortFilterBtn" type="button"
+                  class="rounded-xl border border-slate-700 bg-navy px-3.5 py-2 text-xs font-semibold text-gold transition hover:border-gold hover:bg-royal/40">
+            Reset View
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Table Container -->
+      <div class="mt-7 overflow-hidden rounded-2xl border border-slate-800 bg-navy/85 shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+            <thead class="bg-royal/40 text-xs font-semibold uppercase tracking-wider text-gold">
+              <tr>
+                <th scope="col" class="px-4 py-3.5">
+                  <button type="button" data-sort-key="years" class="sort-btn inline-flex items-center gap-1.5 hover:text-white">
+                    <span>Years</span>
+                    <span class="sort-indicator text-slate-400">↕</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3.5">
+                  <button type="button" data-sort-key="entity" class="sort-btn inline-flex items-center gap-1.5 hover:text-white">
+                    <span>Club / Team</span>
+                    <span class="sort-indicator text-slate-400">↕</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3.5 text-right">
+                  <button type="button" data-sort-key="apps" class="sort-btn inline-flex items-center justify-end gap-1.5 hover:text-white">
+                    <span>Apps</span>
+                    <span class="sort-indicator text-slate-400">↕</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3.5 text-right">
+                  <button type="button" data-sort-key="goals" class="sort-btn inline-flex items-center justify-end gap-1.5 hover:text-white">
+                    <span>Goals</span>
+                    <span class="sort-indicator text-slate-400">↕</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3.5 text-right">
+                  <button type="button" data-sort-key="ratio" class="sort-btn inline-flex items-center justify-end gap-1.5 hover:text-white">
+                    <span>Ratio</span>
+                    <span class="sort-indicator text-slate-400">↕</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3.5">Key Honours &amp; Milestones</th>
+                <th scope="col" class="px-4 py-3.5 text-right">Dossier</th>
+              </tr>
+            </thead>
+            <tbody id="archiveTableBody" class="divide-y divide-slate-800/80">
+              <!-- Rows rendered dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State when Search/Filter matches nothing -->
+        <div id="tableEmptyState" class="hidden px-6 py-12 text-center">
+          <p class="font-editorial text-lg font-bold text-white">No matching stints or milestones found</p>
+          <p class="mt-1 text-sm text-slate-400">Try clearing your search term or switching the club/era filter pill.</p>
+          <button id="emptyStateResetBtn" type="button"
+                  class="mt-4 rounded-xl bg-gold px-4 py-2 text-xs font-semibold text-navy transition hover:bg-yellow-300">
+            Show All Records
+          </button>
+        </div>
+      </div>
+
+      <p class="mt-3 text-xs text-slate-400">
+        * Club rows reflect senior domestic league appearances and goals (Santos 2009–2013: 179/107; Barcelona 2013–2017: 123/68; PSG 2017–2023: 112/82; Al-Hilal 2023–2025: 3/0; Santos 2025–2026: 46/19); Brazil row reflects senior international caps and goals (130 apps / 80 goals).
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DOCUMENTARY & BIO ARCHIVE                                          -->
+  <!-- ===================================================================== -->
+  <section id="filmography" class="border-b border-slate-800/80 py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-gold">Screen &amp; Biographical Record</p>
+        <h2 class="mt-1 font-editorial text-2xl font-bold text-white sm:text-4xl">
+          Documentary Filmography &amp; Bio Context
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Rather than a fictionalized dramatic biopic, Neymar Jr.’s life and career are chronicled across key documentary films and series. Click any documentary card to inspect full production notes, themes, and featured voices.
+        </p>
+      </div>
+
+      <div id="filmographyGrid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. INTERACTIVE CHRONOLOGICAL CAREER TIMELINE                          -->
+  <!-- ===================================================================== -->
+  <section id="timeline" class="py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold">Chronological Progression</p>
+          <h2 class="mt-1 font-editorial text-2xl font-bold text-white sm:text-4xl">
+            Career Timeline (1992–2026)
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+            Step through key turning points across Neymar Jr.’s life, club transfers, international honours, and documentary milestones. Select any node to open extended dossier notes.
+          </p>
+        </div>
+        <button id="expandAllTimelineBtn" type="button"
+                class="self-start rounded-xl border border-gold/50 bg-navy px-4 py-2 text-xs font-semibold text-gold transition hover:bg-royal/40 sm:self-auto">
+          Toggle Compact / Detailed Notes
+        </button>
+      </div>
+
+      <div class="relative mt-10 border-l-2 border-gold/40 pl-6 sm:ml-4 sm:pl-8">
+        <div id="timelineContainer" class="space-y-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-navy/80 py-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <span class="font-editorial text-sm font-bold text-white">Neymar Jr. — Career &amp; Documentary Archive</span>
+        <span class="mx-2 text-slate-600">|</span>
+        <span>Standalone Single-File Editorial Archive</span>
+      </div>
+      <div>
+        Designed for clear desktop, tablet, and mobile inspection.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE DOSSIER MODAL / DRAWER                                    -->
+  <!-- ===================================================================== -->
+  <div id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="animate-modal-in relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-gold/50 bg-navy p-6 text-slate-100 shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modalBadge" class="inline-block rounded-full border border-gold/40 bg-royal/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">
+            Dossier
+          </span>
+          <h3 id="modalTitle" class="mt-2 font-editorial text-2xl font-bold text-white">Title</h3>
+          <p id="modalSubtitle" class="mt-1 text-sm text-slate-300">Subtitle</p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close dossier modal"
+                class="rounded-xl border border-slate-700 bg-abyss/80 px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-gold hover:text-gold">
+          ✕
+        </button>
+      </div>
+
+      <div id="modalStatsRow" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+
+      <div class="mt-5 space-y-4 text-sm leading-relaxed text-slate-300">
+        <p id="modalSummary"></p>
+        <div class="rounded-xl border border-slate-800 bg-abyss/75 p-4">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-gold">Key Highlights &amp; Archive Notes</h4>
+          <ul id="modalHighlightsList" class="mt-2.5 list-disc space-y-1.5 pl-5 text-slate-200"></ul>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+        <button id="modalCopyBtn" type="button"
+                class="rounded-xl border border-gold/50 bg-royal/60 px-4 py-2 text-xs font-semibold text-gold transition hover:bg-royal">
+          Copy Entry Notes
+        </button>
+        <button id="modalDoneBtn" type="button"
+                class="rounded-xl bg-gold px-5 py-2 text-xs font-semibold text-navy transition hover:bg-yellow-300">
+          Close Dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ARCHIVE DATA & INTERACTIVE APPLICATION LOGIC                          -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. ARCHIVE DATASET (Single Source of Truth)
+      // -------------------------------------------------------------------
+      const ERA_FILTERS = [
+        { id: 'all', label: 'All Eras' },
+        { id: 'santos', label: 'Santos' },
+        { id: 'barcelona', label: 'Barcelona' },
+        { id: 'psg', label: 'PSG' },
+        { id: 'al-hilal', label: 'Al-Hilal' },
+        { id: 'brazil', label: 'Brazil' }
+      ];
+
+      const ARCHIVE_RECORDS = [
+        {
+          id: 'santos-1',
+          era: 'santos',
+          years: '2009–2013',
+          sortYear: 2009,
+          entity: 'Santos FC (First Spell)',
+          shortEntity: 'Santos',
+          type: 'Club · Brasileirão Série A',
+          apps: 179,
+          goals: 107,
+          honours: '2011 Copa Libertadores, 2010 Copa do Brasil, 3x Campeonato Paulista (2010–2012), 2012 Recopa Sudamericana',
+          summary: 'Breakthrough senior spell in Brazil where Neymar emerged as a global star, winning Santos’s first Copa Libertadores since 1963 and back-to-back South American Footballer of the Year awards (2011, 2012).',
+          highlights: [
+            'Recorded 179 senior league appearances and 107 league goals during his first Santos era.',
+            'Captured the 2011 Copa Libertadores and earned the 2011 FIFA Puskás Award.',
+            'Won three consecutive Campeonato Paulista titles (2010, 2011, 2012) plus the 2010 Copa do Brasil.'
+          ]
+        },
+        {
+          id: 'barcelona',
+          era: 'barcelona',
+          years: '2013–2017',
+          sortYear: 2013,
+          entity: 'FC Barcelona',
+          shortEntity: 'Barcelona',
+          type: 'Club · La Liga',
+          apps: 123,
+          goals: 68,
+          honours: '2014–15 UEFA Champions League, 2x La Liga (2014–15, 2015–16), 3x Copa del Rey, 2015 FIFA Club World Cup',
+          summary: 'Four-season European spell in Spain alongside Lionel Messi and Luis Suárez in the famed "MSN" attack, highlighted by the 2014–15 continental treble and a goal in the Champions League final.',
+          highlights: [
+            'Logged 123 La Liga appearances and 68 league goals across four campaigns.',
+            'Won the 2014–15 treble (La Liga, Copa del Rey, UEFA Champions League) and added the 2015 FIFA Club World Cup.',
+            'Finished third in the Ballon d’Or standings in both 2015 and 2017.'
+          ]
+        },
+        {
+          id: 'psg',
+          era: 'psg',
+          years: '2017–2023',
+          sortYear: 2017,
+          entity: 'Paris Saint-Germain',
+          shortEntity: 'PSG',
+          type: 'Club · Ligue 1',
+          apps: 112,
+          goals: 82,
+          honours: '5x Ligue 1, 3x Coupe de France, 2x Coupe de la Ligue, 4x Trophée des Champions; 2019–20 UCL runner-up',
+          summary: 'Arrived in Paris for a world-record €222 million transfer fee, piling up domestic French trophies at a prolific scoring clip and helping drive PSG to its first UEFA Champions League final in 2020.',
+          highlights: [
+            'Scored 82 Ligue 1 goals in 112 league appearances (0.73 goals per league match).',
+            'Won five Ligue 1 titles and numerous French domestic cups across six seasons.',
+            'Helped propel Paris Saint-Germain to the 2020 UEFA Champions League final.'
+          ]
+        },
+        {
+          id: 'al-hilal',
+          era: 'al-hilal',
+          years: '2023–2025',
+          sortYear: 2023,
+          entity: 'Al-Hilal',
+          shortEntity: 'Al-Hilal',
+          type: 'Club · Saudi Pro League',
+          apps: 3,
+          goals: 0,
+          honours: 'Saudi Pro League (2023–24), King’s Cup (2023–24), 2x Saudi Super Cup',
+          summary: 'Moved to Saudi Arabia in 2023; while the club collected major domestic silverware, Neymar’s personal pitch time was severely restricted by a serious knee injury.',
+          highlights: [
+            'Limited to 3 league appearances and 0 league goals during his stint with Al-Hilal.',
+            'Club honours during his registration included the 2023–24 Saudi Pro League, King’s Cup, and Saudi Super Cups.',
+            'Focused heavily on rehabilitation before returning to Brazil in 2025.'
+          ]
+        },
+        {
+          id: 'santos-2',
+          era: 'santos',
+          years: '2025–2026',
+          sortYear: 2025,
+          entity: 'Santos FC (Return Spell)',
+          shortEntity: 'Santos',
+          type: 'Club · Brasileirão Série A',
+          apps: 46,
+          goals: 19,
+          honours: 'Returned to boyhood club Santos FC in 2025; active in Brasileirão Série A through 2026',
+          summary: 'Homecoming return to Santos FC starting in 2025, bringing veteran leadership, creativity, and goal contributions back to Vila Belmiro and Série A.',
+          highlights: [
+            'Recorded 46 league appearances and 19 league goals in his second Santos spell through 2026.',
+            'Reconnected with the club where he began his youth academy and senior breakthrough.'
+          ]
+        },
+        {
+          id: 'brazil',
+          era: 'brazil',
+          years: '2010–2026',
+          sortYear: 2010,
+          entity: 'Brazil National Team',
+          shortEntity: 'Brazil',
+          type: 'International · Seleção',
+          apps: 130,
+          goals: 80,
+          honours: 'All-time Brazil top scorer (80 goals); 2013 Confederations Cup (Golden Ball); 2016 Olympic Gold; 2021 Copa América runner-up',
+          summary: 'Sixteen-year senior international career in which Neymar became Brazil’s all-time leading senior goalscorer, won the 2013 Confederations Cup, and captained Brazil to 2016 Olympic gold.',
+          highlights: [
+            '80 senior international goals in 130 caps—surpassing Pelé as Brazil’s all-time top scorer.',
+            'Won the 2013 FIFA Confederations Cup (Tournament Best Player) and 2016 Rio Olympic Gold Medal.',
+            'Represented Brazil across multiple World Cup cycles, Copa América tournaments, and youth tiers.'
+          ]
+        }
+      ];
+
+      const DOCUMENTARIES = [
+        {
+          id: 'doc-perfect-chaos',
+          era: 'psg',
+          year: '2022',
+          title: 'Neymar: The Perfect Chaos',
+          format: '3-Part Netflix Docuseries',
+          director: 'Dir. David Charles Rodrigues · Exec. Prod. LeBron James & Maverick Carter',
+          badge: 'Netflix Series · 2022',
+          summary: 'A three-part series examining Neymar’s rise from Santos to global icon, his Barcelona and Paris Saint-Germain years, intense media scrutiny, injuries, and the commercial ecosystem around him.',
+          highlights: [
+            'Three-part documentary series produced with SpringHill / LeBron James and Maverick Carter.',
+            'Explores the tension between on-pitch artistry, injuries, and constant public scrutiny.',
+            'Features interviews with Neymar alongside Lionel Messi, Kylian Mbappé, Luis Suárez, David Beckham, Thiago Silva, and Dani Alves.'
+          ]
+        },
+        {
+          id: 'doc-brazil-number-one',
+          era: 'brazil',
+          year: '2023',
+          title: "Neymar: Brazil's Number One",
+          format: 'Sports Documentary Film (~44–47 min)',
+          director: 'Dir. Louis Dubreuil',
+          badge: 'Documentary Film · 2023',
+          summary: 'A focused documentary portrait tracing Neymar’s progression from his early Santos days to breaking international scoring records and carrying expectations for Brazil.',
+          highlights: [
+            'Concentrates on his journey from early Santos prominence to Brazil’s all-time scoring milestone.',
+            'Highlights his role as a defining attacking focal point for the Seleção.'
+          ]
+        },
+        {
+          id: 'doc-line-of-kings',
+          era: 'brazil',
+          year: '2021',
+          title: 'Neymar Jr. and the Line of Kings',
+          format: 'Feature Documentary (~2h 30m)',
+          director: 'Dir. Anthony Wonke',
+          badge: 'Feature Doc · 2021',
+          summary: 'A long-form feature film situating Neymar within the lineage of iconic Brazilian football figures—Pelé, Zico, Romário, Ronaldo, and Ronaldinho—while examining his triumphs and World Cup heartbreaks.',
+          highlights: [
+            'Contextualizes Neymar alongside Brazilian greats including Pelé, Zico, Romário, Ronaldo, and Ronaldinho.',
+            'Covers his rise, weight of national expectation, and major tournament setbacks such as his 2014 World Cup injury.'
+          ]
+        }
+      ];
+
+      const TIMELINE_EVENTS = [
+        {
+          id: 'tl-1992',
+          era: 'santos',
+          year: '1992',
+          title: 'Born in Mogi das Cruzes, Brazil',
+          tag: 'Origins',
+          brief: 'Neymar da Silva Santos Júnior is born on February 5, 1992, in Mogi das Cruzes, São Paulo state.',
+          detail: 'Raised in São Paulo state by Neymar Santos Sr. and Nadine Santos, he honed tight ball control and flair through street football and futsal before joining Santos FC’s youth system at age 11.'
+        },
+        {
+          id: 'tl-2009',
+          era: 'santos',
+          year: '2009–2013',
+          title: 'Santos Breakthrough & 2011 Copa Libertadores',
+          tag: 'Santos FC',
+          brief: 'Debuted at 17, scored 107 league goals in 179 league apps, and lifted the 2011 Copa Libertadores.',
+          detail: 'Won three straight Campeonato Paulista crowns (2010–2012), the 2010 Copa do Brasil, the 2011 FIFA Puskás Award, and South American Footballer of the Year honors in 2011 and 2012.'
+        },
+        {
+          id: 'tl-2010',
+          era: 'brazil',
+          year: '2010 & 2013',
+          title: 'Brazil Senior Debut & 2013 Confederations Cup',
+          tag: 'Brazil',
+          brief: 'Became a senior Brazil international in 2010 and claimed the 2013 FIFA Confederations Cup Golden Ball.',
+          detail: 'Scored on his senior debut and played a starring role as Brazil won the 2013 Confederations Cup on home soil.'
+        },
+        {
+          id: 'tl-2013',
+          era: 'barcelona',
+          year: '2013–2017',
+          title: 'FC Barcelona, "MSN" & 2014–15 Treble',
+          tag: 'FC Barcelona',
+          brief: 'Joined Barcelona in 2013, recorded 123 league apps and 68 league goals, and won the 2014–15 Champions League treble.',
+          detail: 'Formed one of football’s most celebrated attacking trios with Lionel Messi and Luis Suárez, winning La Liga, Copa del Rey, and the UEFA Champions League in 2014–15.'
+        },
+        {
+          id: 'tl-2016',
+          era: 'brazil',
+          year: '2016',
+          title: 'Olympic Gold Medal at Rio 2016',
+          tag: 'Brazil',
+          brief: 'Captained Brazil to its first-ever Olympic men’s football gold medal at the Rio Summer Games.',
+          detail: 'Delivered a decisive tournament performance culminating in Brazil’s gold-medal victory at the Maracanã.'
+        },
+        {
+          id: 'tl-2017',
+          era: 'psg',
+          year: '2017–2023',
+          title: 'World-Record Move to PSG & 2020 UCL Final',
+          tag: 'PSG',
+          brief: 'Transferred to Paris Saint-Germain for €222M, scoring 82 Ligue 1 goals in 112 league matches and winning five French titles.',
+          detail: 'Helped guide PSG to the 2020 UEFA Champions League final while navigating recurring injury layoffs across six seasons in France.'
+        },
+        {
+          id: 'tl-2021',
+          era: 'psg',
+          year: '2021–2023',
+          title: 'Documentary Portraits & All-Time Brazil Goal Record',
+          tag: 'Filmography & Brazil',
+          brief: 'Featured in major documentaries (2021–2023) and surpassed Pelé to become Brazil’s all-time leading scorer (80 goals in 130 caps).',
+          detail: 'Documented in features and series including Neymar Jr. and the Line of Kings (2021), Neymar: The Perfect Chaos (2022), and Neymar: Brazil’s Number One (2023).'
+        },
+        {
+          id: 'tl-2023',
+          era: 'al-hilal',
+          year: '2023–2026',
+          title: 'Al-Hilal Spell & Return to Santos FC',
+          tag: 'Al-Hilal & Santos',
+          brief: 'Signed for Al-Hilal in 2023 before returning to Santos FC in 2025, logging 46 league apps and 19 league goals through 2026.',
+          detail: 'Overcame major injury setbacks during his Al-Hilal registration (3 league apps) to return home to Santos and continue contributing in Série A.'
+        }
+      ];
+
+      const EXTRA_DOSSIERS = {
+        'profile-overview': {
+          badge: 'Biography Dossier',
+          title: 'Neymar da Silva Santos Júnior',
+          subtitle: 'Born February 5, 1992 · Mogi das Cruzes, São Paulo, Brazil',
+          stats: [
+            { label: 'Birthplace', value: 'Mogi das Cruzes, BR' },
+            { label: 'Brazil Senior Record', value: '80 Goals / 130 Caps' },
+            { label: 'Current Club Era', value: 'Santos FC (2025–2026)' }
+          ],
+          summary: 'Widely regarded as one of the most creative and exciting forwards of his era, Neymar rose through futsal and Santos FC’s youth academy before starring in South America, Spain, France, Saudi Arabia, and back at Santos.',
+          highlights: [
+            'Founded the Instituto Projeto Neymar Jr. in Praia Grande, Brazil, supporting youth education, sport, and community programs.',
+            'One of the rare players to surpass 100 goals for multiple clubs across his career.',
+            'Finished his senior Brazil career as the nation’s all-time top scorer with 80 goals in 130 appearances.'
+          ]
+        },
+        'brazil-scorer': {
+          badge: 'International Milestone',
+          title: "Brazil's All-Time Leading Goalscorer",
+          subtitle: '80 senior goals in 130 international appearances (2010–2026)',
+          stats: [
+            { label: 'Senior Goals', value: '80' },
+            { label: 'Senior Caps', value: '130' },
+            { label: 'Goal Ratio', value: '0.62 / game' }
+          ],
+          summary: 'Across sixteen years with the Brazilian senior national team, Neymar surpassed Pelé’s official Brazil goal record and established himself as the Seleção’s all-time leading scorer.',
+          highlights: [
+            '80 goals across 130 senior appearances for Brazil.',
+            '2013 FIFA Confederations Cup champion and Golden Ball winner.',
+            '2016 Olympic gold medalist and 2021 Copa América runner-up.'
+          ]
+        },
+        'libertadores-2011': {
+          badge: 'Club Milestone · Santos',
+          title: '2011 Copa Libertadores Champion',
+          subtitle: 'Santos FC’s first Libertadores crown since 1963',
+          stats: [
+            { label: 'Year', value: '2011' },
+            { label: 'Club', value: 'Santos FC' },
+            { label: 'Bonus Award', value: 'FIFA Puskás Award' }
+          ],
+          summary: 'Neymar spearheaded Santos’s 2011 Copa Libertadores triumph, restoring continental glory to the club that launched Pelé.',
+          highlights: [
+            'Scored in the 2011 Copa Libertadores final against Peñarol.',
+            'Named South American Footballer of the Year in both 2011 and 2012.'
+          ]
+        },
+        'treble-2015': {
+          badge: 'Club Milestone · FC Barcelona',
+          title: '2014–15 UEFA Champions League Treble',
+          subtitle: 'La Liga, Copa del Rey & UEFA Champions League with FC Barcelona',
+          stats: [
+            { label: 'Season', value: '2014–15' },
+            { label: 'Major Trophies', value: '3 (Treble)' },
+            { label: 'Attacking Trio', value: 'Messi · Suárez · Neymar' }
+          ],
+          summary: 'During the 2014–15 campaign at FC Barcelona, Neymar helped complete the continental treble and scored in the Champions League final victory over Juventus.',
+          highlights: [
+            'Won La Liga, Copa del Rey, and UEFA Champions League in the same season.',
+            'Finished third in the Ballon d’Or in 2015 and again in 2017.'
+          ]
+        },
+        'olympic-gold-2016': {
+          badge: 'International Milestone · Brazil',
+          title: '2016 Rio Olympic Gold Medal',
+          subtitle: 'First Olympic men’s football gold medal in Brazilian history',
+          stats: [
+            { label: 'Games', value: 'Rio 2016' },
+            { label: 'Medal', value: 'Gold' },
+            { label: 'Venue', value: 'Maracanã, Rio de Janeiro' }
+          ],
+          summary: 'Captaining Brazil at the 2016 Summer Olympics in Rio de Janeiro, Neymar helped deliver the country’s first men’s football Olympic gold medal.',
+          highlights: [
+            'Scored in the gold-medal match and converted the decisive penalty in the shootout.',
+            'Completed Brazil’s set of major international titles alongside the 2013 Confederations Cup.'
+          ]
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // 2. APPLICATION STATE
+      // -------------------------------------------------------------------
+      const state = {
+        activeEra: 'all',
+        searchQuery: '',
+        sortKey: 'sortYear',
+        sortDir: 'asc', // 'asc' | 'desc'
+        compactTimeline: false,
+        lastCopiedText: ''
+      };
+
+      // -------------------------------------------------------------------
+      // 3. DOM REFERENCES
+      // -------------------------------------------------------------------
+      const eraFilterGroup = document.getElementById('eraFilterGroup');
+      const searchInput = document.getElementById('archiveSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const activeFilterBadge = document.getElementById('activeFilterBadge');
+      const archiveTableBody = document.getElementById('archiveTableBody');
+      const tableEmptyState = document.getElementById('tableEmptyState');
+      const tableCountBadge = document.getElementById('tableCountBadge');
+      const resetSortFilterBtn = document.getElementById('resetSortFilterBtn');
+      const emptyStateResetBtn = document.getElementById('emptyStateResetBtn');
+      const filmographyGrid = document.getElementById('filmographyGrid');
+      const timelineContainer = document.getElementById('timelineContainer');
+      const expandAllTimelineBtn = document.getElementById('expandAllTimelineBtn');
+      const copySummaryBtn = document.getElementById('copySummaryBtn');
+      const openBioDossierBtn = document.getElementById('openBioDossierBtn');
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+
+      // Modal elements
+      const dossierModal = document.getElementById('dossierModal');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSubtitle = document.getElementById('modalSubtitle');
+      const modalStatsRow = document.getElementById('modalStatsRow');
+      const modalSummary = document.getElementById('modalSummary');
+      const modalHighlightsList = document.getElementById('modalHighlightsList');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDoneBtn = document.getElementById('modalDoneBtn');
+      const modalCopyBtn = document.getElementById('modalCopyBtn');
+
+      let toastTimeout = null;
+
+      // -------------------------------------------------------------------
+      // 4. UTILITY FUNCTIONS (Safe HTML escaping, Clipboard, Toast)
+      // -------------------------------------------------------------------
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        if (!toastBanner || !toastMessage) return;
+        toastMessage.textContent = message;
+        toastBanner.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 3000);
+      }
+
+      function copyTextToClipboard(text, successLabel) {
+        state.lastCopiedText = text;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(
+              () => showToast(successLabel || 'Summary copied to clipboard.'),
+              () => fallbackExecCommandCopy(text, successLabel)
+            );
+          } else {
+            fallbackExecCommandCopy(text, successLabel);
+          }
+        } catch (err) {
+          fallbackExecCommandCopy(text, successLabel);
+        }
+      }
+
+      function fallbackExecCommandCopy(text, successLabel) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(successLabel || 'Summary copied to clipboard.');
+        } catch (err) {
+          showToast('Unable to access clipboard automatically.');
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 5. FILTERING & SORTING HELPERS
+      // -------------------------------------------------------------------
+      function matchesFilter(itemEra, searchableText) {
+        const eraMatches = state.activeEra === 'all' || itemEra === state.activeEra;
+        if (!eraMatches) return false;
+
+        const q = state.searchQuery.trim().toLowerCase();
+        if (!q) return true;
+        return searchableText.toLowerCase().includes(q);
+      }
+
+      function getFilteredAndSortedRecords() {
+        const filtered = ARCHIVE_RECORDS.filter((rec) => {
+          const combined = `${rec.years} ${rec.entity} ${rec.shortEntity} ${rec.type} ${rec.honours} ${rec.summary}`;
+          return matchesFilter(rec.era, combined);
+        });
+
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        return filtered.sort((a, b) => {
+          if (state.sortKey === 'entity') {
+            return a.entity.localeCompare(b.entity) * dir;
+          }
+          if (state.sortKey === 'years') {
+            return (a.sortYear - b.sortYear) * dir;
+          }
+          if (state.sortKey === 'apps') {
+            return (a.apps - b.apps) * dir;
+          }
+          if (state.sortKey === 'goals') {
+            return (a.goals - b.goals) * dir;
+          }
+          if (state.sortKey === 'ratio') {
+            const rA = a.apps > 0 ? a.goals / a.apps : 0;
+            const rB = b.apps > 0 ? b.goals / b.apps : 0;
+            return (rA - rB) * dir;
+          }
+          return (a.sortYear - b.sortYear) * dir;
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 6. RENDER FUNCTIONS
+      // -------------------------------------------------------------------
+      function renderEraPills() {
+        eraFilterGroup.innerHTML = ERA_FILTERS.map((era) => {
+          const isActive = state.activeEra === era.id;
+          const activeClasses = isActive
+            ? 'border-gold bg-gold text-navy font-semibold shadow-sm'
+            : 'border-slate-700 bg-abyss/80 text-slate-300 hover:border-gold/60 hover:text-white font-medium';
+          return `
+            <button type="button" data-era="${escapeHtml(era.id)}" aria-pressed="${isActive}"
+                    class="era-pill rounded-full border px-3 py-1.5 text-xs transition ${activeClasses}">
+              ${escapeHtml(era.label)}
+            </button>
+          `;
+        }).join('');
+
+        // Update active filter status badge in hero
+        const eraLabel = ERA_FILTERS.find((e) => e.id === state.activeEra)?.label || 'All Eras';
+        const hasSearch = state.searchQuery.trim().length > 0;
+        if (state.activeEra !== 'all' || hasSearch) {
+          const parts = [];
+          if (state.activeEra !== 'all') parts.push(`Era: ${eraLabel}`);
+          if (hasSearch) parts.push(`Search: "${state.searchQuery.trim()}"`);
+          activeFilterBadge.textContent = `Filtered by ${parts.join(' · ')}`;
+          activeFilterBadge.classList.remove('hidden');
+        } else {
+          activeFilterBadge.classList.add('hidden');
+        }
+
+        clearSearchBtn.classList.toggle('hidden', !hasSearch && state.activeEra === 'all');
+      }
+
+      function updateSortIndicators() {
+        document.querySelectorAll('.sort-btn').forEach((btn) => {
+          const key = btn.getAttribute('data-sort-key');
+          const ind = btn.querySelector('.sort-indicator');
+          if (!ind) return;
+          if (key === state.sortKey) {
+            ind.textContent = state.sortDir === 'asc' ? '↑' : '↓';
+            ind.className = 'sort-indicator text-gold font-bold';
+          } else {
+            ind.textContent = '↕';
+            ind.className = 'sort-indicator text-slate-400';
+          }
+        });
+      }
+
+      function renderArchiveTable() {
+        const rows = getFilteredAndSortedRecords();
+        updateSortIndicators();
+
+        tableCountBadge.textContent = `Showing ${rows.length} of ${ARCHIVE_RECORDS.length} records`;
+
+        if (rows.length === 0) {
+          archiveTableBody.innerHTML = '';
+          tableEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        tableEmptyState.classList.add('hidden');
+        archiveTableBody.innerHTML = rows.map((rec) => {
+          const ratio = rec.apps > 0 ? (rec.goals / rec.apps).toFixed(2) : '0.00';
+          return `
+            <tr data-record-id="${escapeHtml(rec.id)}"
+                class="archive-row cursor-pointer transition hover:bg-royal/30 focus-within:bg-royal/30">
+              <td class="whitespace-nowrap px-4 py-4 font-medium text-gold">${escapeHtml(rec.years)}</td>
+              <td class="px-4 py-4">
+                <div class="font-semibold text-white">${escapeHtml(rec.entity)}</div>
+                <div class="text-xs text-slate-400">${escapeHtml(rec.type)}</div>
+              </td>
+              <td class="whitespace-nowrap px-4 py-4 text-right font-mono text-slate-200">${rec.apps}</td>
+              <td class="whitespace-nowrap px-4 py-4 text-right font-mono font-semibold text-white">${rec.goals}</td>
+              <td class="whitespace-nowrap px-4 py-4 text-right font-mono text-xs text-slate-300">${ratio}</td>
+              <td class="max-w-md px-4 py-4 text-xs leading-relaxed text-slate-300 sm:text-sm">${escapeHtml(rec.honours)}</td>
+              <td class="whitespace-nowrap px-4 py-4 text-right">
+                <button type="button" data-open-record="${escapeHtml(rec.id)}"
+                        class="rounded-lg border border-gold/40 bg-royal/50 px-3 py-1.5 text-xs font-semibold text-gold transition hover:bg-gold hover:text-navy">
+                  Inspect
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderFilmography() {
+        const docs = DOCUMENTARIES.filter((doc) => {
+          const combined = `${doc.year} ${doc.title} ${doc.format} ${doc.director} ${doc.summary} ${doc.highlights.join(' ')}`;
+          return matchesFilter(doc.era, combined);
+        });
+
+        if (docs.length === 0) {
+          filmographyGrid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-slate-800 bg-navy/70 p-8 text-center">
+              <p class="font-editorial text-lg font-bold text-white">No documentaries match this filter</p>
+              <p class="mt-1 text-sm text-slate-400">Select "All Eras" or clear your search to view all three documentary entries.</p>
+            </div>
+          `;
+          return;
+        }
+
+        filmographyGrid.innerHTML = docs.map((doc) => `
+          <article data-doc-id="${escapeHtml(doc.id)}"
+                   class="doc-card flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-800 bg-navy/90 p-6 shadow-lg transition hover:-translate-y-0.5 hover:border-gold">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg border border-gold/35 bg-royal/65 px-2.5 py-1 text-xs font-semibold text-gold">
+                  ${escapeHtml(doc.badge)}
+                </span>
+                <span class="text-xs text-slate-400">${escapeHtml(doc.format)}</span>
+              </div>
+
+              <h3 class="mt-4 font-editorial text-xl font-bold text-white">${escapeHtml(doc.title)}</h3>
+              <p class="mt-1 text-xs text-slate-400">${escapeHtml(doc.director)}</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">${escapeHtml(doc.summary)}</p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between border-t border-slate-800/90 pt-4 text-xs font-semibold text-gold">
+              <span>Open documentary notes</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderTimeline() {
+        const events = TIMELINE_EVENTS.filter((ev) => {
+          const combined = `${ev.year} ${ev.title} ${ev.tag} ${ev.brief} ${ev.detail}`;
+          return matchesFilter(ev.era, combined);
+        });
+
+        if (events.length === 0) {
+          timelineContainer.innerHTML = `
+            <div class="rounded-2xl border border-slate-800 bg-navy/75 p-6 text-sm text-slate-300">
+              No timeline milestones match the current filter.
+            </div>
+          `;
+          return;
+        }
+
+        timelineContainer.innerHTML = events.map((ev) => `
+          <div data-timeline-id="${escapeHtml(ev.id)}"
+               class="timeline-item relative rounded-2xl border border-slate-800 bg-navy/85 p-5 shadow-md transition hover:border-gold/70">
+            <!-- Timeline Dot -->
+            <span class="absolute -left-[33px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-gold bg-abyss sm:-left-[41px]">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+            </span>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="rounded-lg bg-gold px-2.5 py-0.5 text-xs font-bold text-navy">${escapeHtml(ev.year)}</span>
+                <span class="rounded-lg border border-slate-700 bg-abyss px-2.5 py-0.5 text-xs font-medium text-gold">${escapeHtml(ev.tag)}</span>
+              </div>
+              <button type="button" data-open-timeline="${escapeHtml(ev.id)}"
+                      class="text-xs font-semibold text-gold hover:underline">
+                Inspect Milestone ↗
+              </button>
+            </div>
+
+            <h3 class="mt-3 font-editorial text-lg font-bold text-white sm:text-xl">${escapeHtml(ev.title)}</h3>
+            <p class="mt-1.5 text-sm text-slate-300">${escapeHtml(ev.brief)}</p>
+            ${state.compactTimeline ? '' : `<p class="mt-2.5 border-t border-slate-800/80 pt-2.5 text-xs leading-relaxed text-slate-400 sm:text-sm">${escapeHtml(ev.detail)}</p>`}
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderEraPills();
+        renderArchiveTable();
+        renderFilmography();
+        renderTimeline();
+      }
+
+      // -------------------------------------------------------------------
+      // 7. MODAL / DOSSIER CONTROLLER
+      // -------------------------------------------------------------------
+      let activeModalCopyPayload = '';
+
+      function openDossierModal(data) {
+        if (!data) return;
+        modalBadge.textContent = data.badge || 'Archive Dossier';
+        modalTitle.textContent = data.title || 'Entry';
+        modalSubtitle.textContent = data.subtitle || '';
+        modalSummary.textContent = data.summary || '';
+
+        if (Array.isArray(data.stats) && data.stats.length > 0) {
+          modalStatsRow.classList.remove('hidden');
+          modalStatsRow.innerHTML = data.stats.map((st) => `
+            <div class="rounded-xl border border-slate-800 bg-abyss/80 p-3">
+              <div class="text-xs text-slate-400">${escapeHtml(st.label)}</div>
+              <div class="mt-0.5 text-sm font-bold text-gold">${escapeHtml(st.value)}</div>
+            </div>
+          `).join('');
+        } else {
+          modalStatsRow.classList.add('hidden');
+          modalStatsRow.innerHTML = '';
+        }
+
+        const items = Array.isArray(data.highlights) && data.highlights.length > 0
+          ? data.highlights
+          : ['Recorded in the Neymar Jr. Career & Documentary Archive.'];
+
+        modalHighlightsList.innerHTML = items.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
+
+        activeModalCopyPayload = `${data.title}\n${data.subtitle || ''}\n\n${data.summary || ''}\n- ${items.join('\n- ')}`;
+
+        dossierModal.classList.remove('hidden');
+        dossierModal.classList.add('flex');
+        closeModalBtn.focus();
+      }
+
+      function closeDossierModal() {
+        dossierModal.classList.add('hidden');
+        dossierModal.classList.remove('flex');
+      }
+
+      function openRecordDossier(recordId) {
+        const rec = ARCHIVE_RECORDS.find((r) => r.id === recordId);
+        if (!rec) return;
+        const ratio = rec.apps > 0 ? (rec.goals / rec.apps).toFixed(2) : '0.00';
+        openDossierModal({
+          badge: `${rec.type} · ${rec.years}`,
+          title: rec.entity,
+          subtitle: rec.honours,
+          stats: [
+            { label: 'Appearances', value: String(rec.apps) },
+            { label: 'Goals', value: String(rec.goals) },
+            { label: 'Goal Ratio', value: ratio }
+          ],
+          summary: rec.summary,
+          highlights: rec.highlights
+        });
+      }
+
+      function openDocDossier(docId) {
+        const doc = DOCUMENTARIES.find((d) => d.id === docId);
+        if (!doc) return;
+        openDossierModal({
+          badge: doc.badge,
+          title: doc.title,
+          subtitle: `${doc.format} · ${doc.director}`,
+          stats: [
+            { label: 'Release Year', value: doc.year },
+            { label: 'Medium', value: 'Documentary' },
+            { label: 'Format', value: doc.format }
+          ],
+          summary: doc.summary,
+          highlights: doc.highlights
+        });
+      }
+
+      function openTimelineDossier(evId) {
+        const ev = TIMELINE_EVENTS.find((e) => e.id === evId);
+        if (!ev) return;
+        openDossierModal({
+          badge: `Timeline · ${ev.tag}`,
+          title: ev.title,
+          subtitle: `Year / Era: ${ev.year}`,
+          stats: [
+            { label: 'Period', value: ev.year },
+            { label: 'Category', value: ev.tag },
+            { label: 'Archive Status', value: 'Verified Milestone' }
+          ],
+          summary: ev.brief,
+          highlights: [ev.detail]
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 8. FULL ARCHIVE SUMMARY GENERATOR FOR EXPORT/COPY
+      // -------------------------------------------------------------------
+      function buildArchiveSummaryText() {
+        const lines = [
+          'NEYMAR JR. — CAREER & DOCUMENTARY ARCHIVE SUMMARY',
+          'Born: February 5, 1992 (Mogi das Cruzes, Brazil)',
+          'Brazil Senior National Team: 80 goals in 130 appearances (Brazil all-time top scorer)',
+          'Key Honours: 2011 Copa Libertadores (Santos), 2014–15 UEFA Champions League Treble (Barcelona), 2013 Confederations Cup, 2016 Olympic Gold',
+          '',
+          'Senior Club & International Table:'
+        ];
+
+        ARCHIVE_RECORDS.forEach((r) => {
+          lines.push(`• ${r.years} | ${r.entity}: ${r.apps} apps, ${r.goals} goals — ${r.honours}`);
+        });
+
+        lines.push('', 'Documentaries:');
+        DOCUMENTARIES.forEach((d) => {
+          lines.push(`• ${d.title} (${d.year}) — ${d.format}`);
+        });
+
+        return lines.join('\n');
+      }
+
+      // -------------------------------------------------------------------
+      // 9. EVENT LISTENERS
+      // -------------------------------------------------------------------
+      eraFilterGroup.addEventListener('click', (e) => {
+        const pill = e.target.closest('.era-pill');
+        if (!pill) return;
+        const era = pill.getAttribute('data-era');
+        if (era) {
+          state.activeEra = era;
+          renderAll();
+        }
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value || '';
+        renderAll();
+      });
+
+      function resetAllFiltersAndSort() {
+        state.activeEra = 'all';
+        state.searchQuery = '';
+        state.sortKey = 'sortYear';
+        state.sortDir = 'asc';
+        searchInput.value = '';
+        renderAll();
+        showToast('Filters and table sorting reset.');
+      }
+
+      clearSearchBtn.addEventListener('click', resetAllFiltersAndSort);
+      resetSortFilterBtn.addEventListener('click', resetAllFiltersAndSort);
+      emptyStateResetBtn.addEventListener('click', resetAllFiltersAndSort);
+
+      // Column sorting
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = btn.getAttribute('data-sort-key');
+          if (!key) return;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = (key === 'apps' || key === 'goals' || key === 'ratio') ? 'desc' : 'asc';
+          }
+          renderArchiveTable();
+        });
+      });
+
+      // Table row & button click -> Dossier modal
+      archiveTableBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-record]');
+        const row = e.target.closest('.archive-row');
+        const id = btn ? btn.getAttribute('data-open-record') : (row ? row.getAttribute('data-record-id') : null);
+        if (id) openRecordDossier(id);
+      });
+
+      // Filmography card click -> Dossier modal
+      filmographyGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.doc-card');
+        if (!card) return;
+        const docId = card.getAttribute('data-doc-id');
+        if (docId) openDocDossier(docId);
+      });
+
+      // Timeline milestone click -> Dossier modal
+      timelineContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-timeline]');
+        const item = e.target.closest('.timeline-item');
+        const id = btn ? btn.getAttribute('data-open-timeline') : (item ? item.getAttribute('data-timeline-id') : null);
+        if (id) openTimelineDossier(id);
+      });
+
+      // Toggle timeline detail density
+      expandAllTimelineBtn.addEventListener('click', () => {
+        state.compactTimeline = !state.compactTimeline;
+        renderTimeline();
+        showToast(state.compactTimeline ? 'Switched timeline to compact view.' : 'Expanded full timeline notes.');
+      });
+
+      // Stat cards & profile card -> Dossier modal
+      document.querySelectorAll('[data-detail-type]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-detail-id');
+          if (id && EXTRA_DOSSIERS[id]) {
+            openDossierModal(EXTRA_DOSSIERS[id]);
+          }
+        });
+      });
+
+      if (openBioDossierBtn) {
+        openBioDossierBtn.addEventListener('click', () => {
+          openDossierModal(EXTRA_DOSSIERS['profile-overview']);
+        });
+      }
+
+      // Copy full summary button
+      copySummaryBtn.addEventListener('click', () => {
+        copyTextToClipboard(buildArchiveSummaryText(), 'Full archive summary copied to clipboard.');
+      });
+
+      // Modal controls
+      closeModalBtn.addEventListener('click', closeDossierModal);
+      modalDoneBtn.addEventListener('click', closeDossierModal);
+      modalCopyBtn.addEventListener('click', () => {
+        copyTextToClipboard(activeModalCopyPayload, 'Dossier entry copied to clipboard.');
+      });
+
+      dossierModal.addEventListener('click', (e) => {
+        if (e.target === dossierModal) {
+          closeDossierModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !dossierModal.classList.contains('hidden')) {
+          closeDossierModal();
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 10. INITIAL RENDER
+      // -------------------------------------------------------------------
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
